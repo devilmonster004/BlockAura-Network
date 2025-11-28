@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Project {
+
+    address public owner;
+    uint256 private storedValue;
+
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+    event ValueStored(uint256 value);
+
+    // Set the initial owner when the contract is deployed
+    constructor() {
+        owner = msg.sender;
+    }
+
+    // Modifier to check if the caller is the owner
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Only the owner can call this function");
+        _;
+    }
+
+    // Function to store a value (can only be called by the owner)
+    function storeValue(uint256 value) public onlyOwner {
+        storedValue = value;
+        emit ValueStored(value);
+    }
+
+    // Function to retrieve the stored value
+    function getValue() public view returns (uint256) {
+        return storedValue;
+    }
+
+    // Function to transfer contract ownership
+    function transferOwnership(address newOwner) public onlyOwner {
+        require(newOwner != address(0), "New owner is the zero address");
+        emit OwnershipTransferred(owner, newOwner);
+        owner = newOwner;
+    }
+}
