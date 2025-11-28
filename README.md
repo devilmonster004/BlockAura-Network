@@ -22,4 +22,5 @@ The vision for BlockAura Network is to create a platform that facilitates simple
 - **Security Enhancements**: Adding features like multi-signature authorization or role-based permissions for greater security.
 
 CONTRACT ADDRESS:0x3d2B4eE69a155C0EE599B5a6D1A35C82B6A6D5AB
-![Uploading image.png…]()
+<img width="1421" height="316" alt="image" src="https://github.com/user-attachments/assets/ea528ebf-d1fc-4313-9a2a-a7f1e2905403" />
+
